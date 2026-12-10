@@ -589,6 +589,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{ outline:3px solid #1e6
 
 
 
+/* ===== hardcover collection (Dec 2026) ===== */
+.series-hardcover{ background:#E3EEFB; color:#1E4E86; }
+.hc-banner{ max-width:1180px; margin:1.5rem auto 0; padding:0 2rem; }
+.hc-banner-inner{ display:grid; grid-template-columns:150px 1fr auto; gap:2rem; align-items:center; background:#fff; border-radius:28px; padding:1.4rem 2rem; box-shadow:var(--shadow); border:3px solid rgba(47,111,181,.25); }
+.hc-banner-cover{ display:block; }
+.hc-banner-cover img{ width:100%; height:auto; display:block; border-radius:4px 12px 12px 4px; box-shadow:0 16px 28px -12px rgba(0,0,0,.45); transform:rotate(-2deg); transition:transform .35s; }
+.hc-banner-cover:hover img{ transform:rotate(0) scale(1.03); }
+.hc-banner h2{ font-family:'Fredoka',sans-serif; font-size:clamp(1.35rem,2.4vw,1.9rem); line-height:1.15; color:var(--ink); margin-bottom:.45rem; }
+.hc-banner p{ color:#5c4a3e; line-height:1.55; font-size:1.02rem; max-width:620px; }
+.hc-banner-btn{ white-space:nowrap; }
+@media(max-width:860px){ .hc-banner{ padding:0 1rem; } .hc-banner-inner{ grid-template-columns:120px 1fr; gap:1.2rem; padding:1.2rem; } .hc-banner-btn{ grid-column:1/-1; justify-self:center; } }
+@media(max-width:768px){ .hc-banner{ margin-top:1rem!important; padding:0 1rem!important; } .hc-banner-inner{ grid-template-columns:84px 1fr!important; gap:.9rem!important; padding:.9rem!important; border-radius:18px!important; align-items:center; } .hc-banner h2{ font-size:1.1rem!important; margin-bottom:.3rem; } .hc-banner p{ font-size:.9rem; } .hc-banner-btn{ font-size:.95rem!important; padding:.55rem 1.1rem!important; grid-column:2!important; justify-self:start; margin-top:.2rem; } }
+@media(max-width:400px){ .hc-banner-inner{ grid-template-columns:76px 1fr!important; } }
+
 /* =====================================================================
    🎄 CHRISTMAS THEME (Nov 2026, "The Gift of Christmas" launch)
    Everything festive is scoped to body.xmas-theme.
@@ -722,6 +736,10 @@ body.xmas-theme .nav-links.open{ background:#0A2A20; border-top:2px solid rgba(2
 @media(max-width:768px){
   body.xmas-theme .page-header{ padding-top:3.6rem!important; }
 }
+/* hardcover collection banner + tag in Christmas palette */
+body.xmas-theme .hc-banner-inner{ background:linear-gradient(135deg,#FFFBF4,#FFF4D6); border-color:rgba(242,193,78,.8); }
+body.xmas-theme .hc-banner h2{ color:var(--xm-pine); }
+body.xmas-theme .series-hardcover{ background:#E3EEFB; color:#1E4E86; }
 /* ===================== END CHRISTMAS THEME ===================== */
 </style>
 </head>
@@ -785,6 +803,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
+  <!-- NEW: hardcover collection banner (alongside the Christmas new release above) -->
+  <section class="hc-banner reveal" aria-label="New hardcover collection">
+    <div class="hc-banner-inner">
+      <a class="hc-banner-cover" href="https://www.amazon.com/dp/B0HVJB3R2K" target="_blank" rel="noopener"><img src="Images/opt/hardcover-collection.webp" alt="Tibby and Friends: A Collection of Friendship and Adventure hardcover cover, showing the four books inside" loading="lazy" width="800" height="1138"></a>
+      <div class="hc-banner-copy">
+        <span class="eyebrow">✨ Also New · Hardcover Collection</span>
+        <h2>Tibby and Friends: A Collection of Friendship and Adventure</h2>
+        <p>Four heartwarming Tibby and Friends stories in one hardcover: Go to a Baseball Game, Rescue Stella, at the Pizza Parlor, and Celebrate Daisy's Birthday.</p>
+      </div>
+      <a class="btn btn-buy hc-banner-btn" href="https://www.amazon.com/dp/B0HVJB3R2K" target="_blank" rel="noopener">📕 Buy the Hardcover</a>
+    </div>
+  </section>
+
   <!-- XMAS: peek inside the Christmas book (hidden when theme is off) -->
   <section class="xm-peek reveal" aria-label="A peek inside the Christmas book">
     <figure><a href="https://www.amazon.com/dp/B0HR14B9MR" target="_blank" rel="noopener"><img src="Images/opt/xmas-spread.webp" alt="A spread from Tibby and Friends and the Gift of Christmas: the pups by the Christmas tree and fireplace" loading="lazy" width="1200" height="906"></a>
@@ -802,7 +833,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="eyebrow center">The Bookshelf</span>
     <h2 class="section-title">Meet the Whole Collection</h2>
     <p class="section-sub">Eight stories, two series, every one available on Amazon.</p>
-    <div class="series-group reveal" id="home-holiday">
+    <div class="series-group reveal" id="home-hardcover">
+      <div class="series-head"><h3>📕 Hardcover Collection</h3><p>Four stories together in one hardcover book</p></div>
+      <div class="books-grid"><a href="https://www.amazon.com/dp/B0HVJB3R2K" target="_blank" rel="noopener" class="book-card" data-series="hardcover">
+        <div class="book-cover"><span class="new-badge">✨ New</span><img src="Images/opt/hardcover-collection.webp" alt="Tibby and Friends: A Collection of Friendship and Adventure hardcover cover, showing the four books inside" loading="lazy" decoding="async" width="800" height="1138"></div>
+        <div class="book-info">
+          <span class="series-tag series-hardcover">📕 Hardcover Collection</span>
+          <div class="book-title-card">Tibby and Friends: A Collection of Friendship and Adventure</div>
+          <p class="book-hook">Four stories. One special group of friends.</p>
+          <p class="book-desc">A special hardcover collection featuring four heartwarming Tibby and Friends stories in one book: Go to a Baseball Game, Rescue Stella, at the Pizza Parlor, and Celebrate Daisy's Birthday.</p>
+          <span class="amazon-btn">🛒 Buy the Hardcover on Amazon</span>
+        </div>
+      </a></div>
+    </div><div class="series-group reveal" id="home-holiday">
       <div class="series-head"><h3>🎉 Holiday Series</h3><p>Seasonal celebrations with Tibby and the pups</p></div>
       <div class="books-grid"><a href="https://www.amazon.com/Tibby-Friends-Celebrate-4th-July/dp/B0H29CP4Q1/" target="_blank" rel="noopener" class="book-card" data-series="holiday">
         <div class="book-cover"><img src="Images/opt/july4.webp" alt="Tibby and Friends Celebrate the 4th of July book cover" loading="lazy" decoding="async" width="800" height="800"></div>
@@ -1001,7 +1044,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>All Tibby &amp; Friends titles — available on Amazon!</p>
   </div>
   <div class="page-content">
-    <div class="series-group reveal" id="all-holiday">
+    <div class="series-group reveal" id="all-hardcover">
+      <div class="series-head"><h3>📕 Hardcover Collection</h3><p>Four stories together in one hardcover book</p></div>
+      <div class="books-grid"><a href="https://www.amazon.com/dp/B0HVJB3R2K" target="_blank" rel="noopener" class="book-card" data-series="hardcover">
+        <div class="book-cover"><span class="new-badge">✨ New</span><img src="Images/opt/hardcover-collection.webp" alt="Tibby and Friends: A Collection of Friendship and Adventure hardcover cover, showing the four books inside" loading="lazy" decoding="async" width="800" height="1138"></div>
+        <div class="book-info">
+          <span class="series-tag series-hardcover">📕 Hardcover Collection</span>
+          <div class="book-title-card">Tibby and Friends: A Collection of Friendship and Adventure</div>
+          <p class="book-hook">Four stories. One special group of friends.</p>
+          <p class="book-desc">A special hardcover collection featuring four heartwarming Tibby and Friends stories in one book: Go to a Baseball Game, Rescue Stella, at the Pizza Parlor, and Celebrate Daisy's Birthday.</p>
+          <span class="amazon-btn">🛒 Buy the Hardcover on Amazon</span>
+        </div>
+      </a></div>
+    </div><div class="series-group reveal" id="all-holiday">
       <div class="series-head"><h3>🎉 Holiday Series</h3><p>Seasonal celebrations with Tibby and the pups</p></div>
       <div class="books-grid"><a href="https://www.amazon.com/Tibby-Friends-Celebrate-4th-July/dp/B0H29CP4Q1/" target="_blank" rel="noopener" class="book-card" data-series="holiday">
         <div class="book-cover"><img src="Images/opt/july4.webp" alt="Tibby and Friends Celebrate the 4th of July book cover" loading="lazy" decoding="async" width="800" height="800"></div>
